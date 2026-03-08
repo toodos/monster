@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="monsterlogo/monsterlogooforwebsitetop.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Energy | Performance</title>
+    <meta name="description" content="Dominate your discipline with Monster Energy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .glass-nav {
+            transform: translateY(0) !important;
+            background: rgba(5, 5, 5, 0.9);
+        }
+
+        .perf-page {
+            position: relative;
+            padding-top: 100px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+            background: transparent !important;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .perf-fog {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(var(--theme-accent-rgb), 0.08) 0%, transparent 60%);
+            filter: blur(80px);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .perf-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(var(--theme-accent-rgb), 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--theme-accent-rgb), 0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -3;
+            pointer-events: none;
+            perspective: 1000px;
+            transform-origin: bottom;
+            transform: rotateX(60deg) scale(2);
+            opacity: 0.3;
+        }
+
+        .perf-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .perf-particle {
+            position: absolute;
+            background: var(--theme-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--theme-accent);
+        }
+
+        .perf-hero {
+            text-align: center;
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(var(--theme-accent-rgb), 0.2) 0%, transparent 70%);
+            filter: blur(40px);
+            z-index: -1;
+        }
+
+        .perf-hero h1 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+        }
+
+        .perf-hero .highlight {
+            color: var(--theme-accent);
+            text-shadow: 0 0 20px rgba(var(--theme-accent-rgb), 0.4);
+            animation: text-pulse 3s infinite alternate;
+        }
+
+        @keyframes text-pulse {
+            0% {
+                text-shadow: 0 0 10px rgba(var(--theme-accent-rgb), 0.3);
+            }
+
+            100% {
+                text-shadow: 0 0 30px rgba(var(--theme-accent-rgb), 0.8), 0 0 60px rgba(var(--theme-accent-rgb), 0.4);
+            }
+        }
+
+        /* marquee wala tape */
+        .marquee-container {
+            width: 100vw;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(20, 100, 20, 0.8), rgba(var(--theme-accent-rgb), 0.9), rgba(20, 100, 20, 0.8));
+            padding: 15px 0;
+            margin-bottom: 60px;
+            transform: rotate(-1deg) scale(1.02);
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 0 30px rgba(var(--theme-accent-rgb), 0.5), inset 0 0 10px rgba(255, 255, 255, 0.4);
+            filter: drop-shadow(0 0 10px rgba(var(--theme-accent-rgb), 0.8));
+        }
+
+        .marquee-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            pointer-events: none;
+        }
+
+        .marquee-text {
+            display: flex;
+            white-space: nowrap;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 900;
+            color: #050505;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+            filter: blur(0.5px);
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: scroll 15s linear infinite;
+        }
+
+        .marquee-content span {
+            padding: 0 40px;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* stat cards ka design */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5vw;
+            position: relative;
+            z-index: 5;
+        }
+
+        .stat-card {
+            background: rgba(10, 15, 12, 0.4);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(var(--theme-accent-rgb), 0.15);
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(var(--theme-accent-rgb), 0.4), transparent);
+            transform: skewX(-20deg);
+            transition: none;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(var(--theme-accent-rgb), 0.8);
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px rgba(var(--theme-accent-rgb), 0.15), inset 0 0 20px rgba(var(--theme-accent-rgb), 0.05);
+        }
+
+        .stat-card:hover::after {
+            animation: card-pulse 0.8s ease-out forwards;
+        }
+
+        @keyframes card-pulse {
+            0% {
+                left: -100%;
+                opacity: 1;
+            }
+
+            100% {
+                left: 200%;
+                opacity: 0;
+            }
+        }
+
+        .stat-number {
+            font-size: clamp(3.5rem, 15vw, 5.5rem);
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+            margin-bottom: 15px;
+            transition: all 0.4s ease;
+            display: inline-block;
+        }
+
+        .stat-card:hover .stat-number {
+            color: var(--theme-accent);
+            -webkit-text-stroke: 0;
+            text-shadow: 0 0 25px rgba(var(--theme-accent-rgb), 0.8);
+            transform: scale(1.15);
+        }
+
+        .stat-title {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .stat-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+    </style>
+    <script src="theme-manager.js"></script>
+</head>
+
+<body class="perf-page-bg">
+    <nav class="glass-nav visible" id="main-nav"><a href="index.html" class="logo"><img
+                src="monsterlogo/[CITYPNG.COM]HD Monster Energy Logo PNG - 2000x2000.png" alt="Monster Energy"></a>
+        <div class="nav-links" id="nav-links"><a href="index.html">Overview</a><a href="energy.html">Energy</a><a
+                href="ingredients.html">Ingredients</a><a href="performance.html">Performance</a><a
+                href="flavor.html">Flavor</a><a href="engineers.html">Engineers</a><a
+                href="https://www.monsterenergy.com" target="_blank">Buy</a><a href="https://www.monsterenergy.com"
+                target="_blank" class="mobile-cta">Unleash Energy</a></div><button class="menu-toggle"
+            id="mobile-menu-btn" aria-label="Toggle Menu"><span></span><span></span><span></span></button><a
+            href="https://www.monsterenergy.com" target="_blank" class="btn-cta">Unleash Energy</a>
+    </nav>
+    <main class="perf-page">
+        <div class="perf-fog"></div>
+        <div class="perf-grid"></div>
+        <div class="perf-particles" id="perf-particles"></div>
+        <section class="perf-hero gs-title">
+            <div class="hero-glow"></div>
+            <h1>DOMINATE YOUR <br><span class="highlight">DISCIPLINE</span></h1>
+        </section>
+        <div class="marquee-container gs-marquee">
+            <div class="marquee-text">
+                <div class="marquee-content"><span>UNLEASH THE BEAST</span><span>BREAK LIMITS</span><span>DEFY
+                        GRAVITY</span><span>MAXIMUM OUTPUT</span><span>UNLEASH THE BEAST</span><span>BREAK
+                        LIMITS</span><span>DEFY GRAVITY</span><span>MAXIMUM OUTPUT</span></div>
+                <div class="marquee-content" aria-hidden="true"><span>UNLEASH THE BEAST</span><span>BREAK
+                        LIMITS</span><span>DEFY GRAVITY</span><span>MAXIMUM OUTPUT</span><span>UNLEASH THE
+                        BEAST</span><span>BREAK LIMITS</span><span>DEFY GRAVITY</span><span>MAXIMUM OUTPUT</span></div>
+            </div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card gs-card">
+                <div class="stat-number">#<span class="count-up" data-target="1">0</span></div>
+                <div class="stat-title">In Action Sports</div>
+                <div class="stat-desc">Fueling the world's most elite athletes across Motocross, UFC, Surf, and Skate.
+                </div>
+            </div>
+            <div class="stat-card gs-card">
+                <div class="stat-number"><span class="count-up" data-target="100">0</span>%</div>
+                <div class="stat-title">Output</div>
+                <div class="stat-desc">Engineered to bypass fatigue and keep you pushing well beyond the redline.</div>
+            </div>
+            <div class="stat-card gs-card">
+                <div class="stat-number"><span class="count-up" data-target="24">0</span>/7</div>
+                <div class="stat-title">Focus</div>
+                <div class="stat-desc">Maintains high-fidelity cognitive function during endurance trials.</div>
+            </div>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="lenis-init.js"></script>
+    <script>gsap.registerPlugin(ScrollTrigger);
+        const particleContainer = document.getElementById('perf-particles');
+        const themeStore = typeof getActiveTheme === 'function' ? getActiveTheme() : { particleType: 'sparks', accent: 'var(--theme-accent)' };
+        let numParticles = themeStore.particleType === 'mist' ? 60 : 50;
+        if (particleContainer) { for (let i = 0; i < numParticles; i++) { createPerfParticle(true); } }
+        function createPerfParticle(initial = false) { const p = document.createElement('div'); p.classList.add('perf-particle'); const type = typeof getActiveTheme === 'function' ? getActiveTheme().particleType : 'sparks', color = typeof getActiveTheme === 'function' ? getActiveTheme().accent : 'var(--theme-accent)'; if (type === 'sparks') { const size = Math.random() * 3 + 1; p.style.width = size + 'px'; p.style.height = (Math.random() * 10 + 5) + 'px'; p.style.background = color; p.style.boxShadow = `0 0 10px ${color}`; p.style.left = Math.random() * 100 + '%'; p.style.top = initial ? Math.random() * 100 + '%' : '100%'; p.style.opacity = Math.random() * 0.4 + 0.1; particleContainer.appendChild(p); gsap.to(p, { y: -(Math.random() * 300 + 100) - (initial ? Math.random() * 200 : 0), x: "+=" + (Math.random() * 60 - 30), opacity: 0, scale: 0, duration: Math.random() * 6 + 4, ease: "power1.out", onComplete: () => { p.remove(); createPerfParticle(); } }); } else if (type === 'mist') { const size = Math.random() * 10 + 5; p.style.width = size + 'px'; p.style.height = size + 'px'; p.style.background = 'white'; p.style.boxShadow = `0 0 20px 10px rgba(255,255,255,0.2)`; p.style.filter = 'blur(4px)'; p.style.left = Math.random() * 100 + '%'; p.style.top = initial ? Math.random() * 100 + '%' : '-10%'; p.style.opacity = Math.random() * 0.2 + 0.05; particleContainer.appendChild(p); gsap.to(p, { y: "+=" + (Math.random() * 150 + 50), x: "+=" + (Math.random() * 100 - 50), opacity: 0, duration: Math.random() * 8 + 6, ease: "sine.inOut", onComplete: () => { p.remove(); createPerfParticle(); } }); } else if (type === 'splash') { const size = Math.random() * 5 + 2; p.style.width = size + 'px'; p.style.height = size + 'px'; p.style.background = color; p.style.boxShadow = `0 0 12px ${color}`; p.style.left = Math.random() * 100 + '%'; p.style.top = initial ? Math.random() * 100 + '%' : '-10%'; p.style.opacity = Math.random() * 0.5 + 0.1; particleContainer.appendChild(p); gsap.to(p, { y: "+=" + (Math.random() * 200 + 100), x: "+=" + (Math.random() * 80 - 40), opacity: 0, scale: Math.random() * 1.5, duration: Math.random() * 5 + 3, ease: "power2.inOut", onComplete: () => { p.remove(); createPerfParticle(); } }); } }
+        gsap.from(".gs-title", { scrollTrigger: { trigger: ".perf-hero", start: "top 80%" }, y: 50, opacity: 0, duration: 1.2, ease: "power3.out" });
+        gsap.from(".gs-marquee", { scrollTrigger: { trigger: ".marquee-container", start: "top 90%" }, scale: 0.9, opacity: 0, duration: 1, ease: "back.out(1.2)" });
+        gsap.from(".gs-card", { scrollTrigger: { trigger: ".stats-grid", start: "top 80%" }, y: 50, opacity: 0, duration: 0.8, stagger: 0.2, ease: "power2.out" });
+        // stats ko count up karo
+        const counters = document.querySelectorAll('.count-up');
+        counters.forEach(counter => { const target = +counter.getAttribute('data-target'); ScrollTrigger.create({ trigger: ".stats-grid", start: "top 80%", once: true, onEnter: () => { gsap.to(counter, { innerHTML: target, duration: 2, snap: { innerHTML: 1 }, ease: "power3.out" }); } }); });</script>
+</body>
+
+</html>

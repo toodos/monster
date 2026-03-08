@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="monsterlogo/monsterlogooforwebsitetop.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Energy | Ingredients</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #1a2a1a, #050505);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            opacity: 0.7;
+            margin-bottom: 60px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 420px 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1300px;
+            width: 100%;
+        }
+
+        .card {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all .35s ease;
+        }
+
+        .card:hover {
+            border-color: #39ff14;
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #39ff14;
+        }
+
+        .model-wrapper {
+            height: 520px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            filter: drop-shadow(0 0 40px rgba(57, 255, 20, 0.35));
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-20px)
+            }
+        }
+
+        @media(max-width:1000px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .model-wrapper {
+                order: -1;
+                height: 420px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>THE FORMULA</h1>
+    <p class="subtitle">Precision engineered for performance</p>
+    <div class="grid">
+        <div class="card">
+            <h3>Taurine</h3>
+            <p>Supports cellular hydration and muscle performance while helping regulate energy levels during intense
+                activity.</p>
+        </div>
+        <div class="model-wrapper"><model-viewer src="monster_zero_ultra.glb" alt="Monster Can" auto-rotate
+                rotation-per-second="15deg" camera-controls disable-zoom environment-image="neutral" exposure="1.4"
+                shadow-intensity="1" shadow-softness="0.8" camera-orbit="0deg 75deg 105%" field-of-view="30deg"
+                interaction-prompt="none" loading="eager"></model-viewer></div>
+        <div class="card">
+            <h3>Caffeine</h3>
+            <p>Stimulates the central nervous system to increase alertness, focus, and physical endurance.</p>
+        </div>
+        <div class="card">
+            <h3>L-Carnitine</h3>
+            <p>Helps transport fatty acids into mitochondria so the body can convert fat into usable energy.</p>
+        </div>
+        <div class="card">
+            <h3>Panax Ginseng</h3>
+            <p>An ancient adaptogen known to improve stamina, resilience to stress, and cognitive performance.</p>
+        </div>
+    </div>
+</body>
+
+</html>

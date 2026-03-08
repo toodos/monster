@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="monsterlogo/monsterlogooforwebsitetop.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Energy | Unleash The Beast</title>
+    <meta name="description"
+        content="Cinematic scrollytelling experience of Monster Energy. Precision engineering for intensity.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <script src="theme-manager.js"></script>
+</head>
+
+<body class="no-doodle-bg">
+    <nav class="glass-nav visible" id="main-nav"><a href="index.html" class="logo"><img
+                src="monsterlogo/[CITYPNG.COM]HD Monster Energy Logo PNG - 2000x2000.png" alt="Monster Energy"></a>
+        <div class="nav-links" id="nav-links"><a href="index.html">Overview</a><a href="energy.html">Energy</a><a
+                href="ingredients.html">Ingredients</a><a href="performance.html">Performance</a><a
+                href="flavor.html">Flavor</a><a href="engineers.html">Engineers</a><a
+                href="https://www.monsterenergy.com" target="_blank">Buy</a><a href="https://www.monsterenergy.com"
+                target="_blank" class="mobile-cta">Unleash Energy</a></div><button class="menu-toggle"
+            id="mobile-menu-btn" aria-label="Toggle Menu"><span></span><span></span><span></span></button><a
+            href="https://www.monsterenergy.com" target="_blank" class="btn-cta">Unleash Energy</a>
+    </nav>
+    <div id="scroll-wrapper">
+        <div class="canvas-container"><canvas id="hero-canvas"></canvas>
+            <!-- hero section ka content -->
+            <div class="overlay-text center-align" id="text-hero">
+                <h1>MONSTER ENERGY</h1>
+                <h2>UNLEASH THE BEAST.</h2>
+                <p>Fuel for those who refuse to slow down.</p>
+            </div>
+            <!-- can breakdown wala text -->
+            <div class="overlay-text left-align mobile-center" id="text-breakdown">
+                <h2>ENGINEERED FOR INTENSITY</h2>
+                <p>Precision sealed aluminum preserves carbonation and flavor.</p>
+                <p>Every sip delivers maximum impact.</p>
+            </div>
+            <!-- energy core wala effects -->
+            <div class="overlay-text right-align mobile-center" id="text-core">
+                <h2>ENERGY THAT HITS DIFFERENT</h2>
+                <ul class="tech-list">
+                    <li><span class="dot"></span> Taurine powered performance</li>
+                    <li><span class="dot"></span> Caffeine driven focus</li>
+                    <li><span class="dot"></span> Electrolytes for endurance</li>
+                </ul>
+                <p class="mt-2 text-highlight">Your edge when the world slows down.</p>
+            </div>
+            <div class="overlay-text left-align mobile-center" id="text-ingredients">
+                <h2>FUEL THE GRIND</h2>
+                <p>Scientifically balanced ingredients<br>designed to keep you sharp, fast, and unstoppable.</p>
+            </div>
+            <div class="overlay-text center-align" id="text-outro">
+                <h1>UNLEASH THE BEAST</h1>
+                <h2>MONSTER ENERGY</h2>
+                <div class="btn-group"><a href="https://www.monsterenergy.com" target="_blank"
+                        class="btn-cta large-btn">Drink the Energy</a><a href="ingredients.html"
+                        class="btn-secondary">See Ingredients</a></div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="lenis-init.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>

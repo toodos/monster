@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="monsterlogo/monsterlogooforwebsitetop.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Energy | Pure Energy</title>
+    <meta name="description" content="Discover the raw power and cinematic energy of Monster.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* nav humesha dikhega be yaha */
+        .glass-nav {
+            transform: translateY(0) !important;
+            background: rgba(5, 5, 5, 0.9);
+        }
+
+        .energy-page {
+            padding-top: 100px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        /* energy page ka main styling */
+        .glow-orb {
+            position: fixed;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(var(--theme-accent-rgb), 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            filter: blur(60px);
+            pointer-events: none;
+        }
+
+        .energy-hero {
+            text-align: center;
+            margin-bottom: 100px;
+            padding: 0 5vw;
+        }
+
+        .energy-hero h1 {
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.3) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .energy-hero p {
+            font-size: clamp(1rem, 4vw, 1.4rem);
+            color: var(--theme-accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 auto;
+            max-width: 600px;
+            font-weight: 600;
+        }
+
+        .split-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto 15vw auto;
+            padding: 0 5vw;
+            gap: 60px;
+        }
+
+        .split-section:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .split-content {
+            flex: 1;
+        }
+
+        .split-content h2 {
+            font-size: clamp(2.2rem, 8vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            line-height: 1.1;
+        }
+
+        .split-content p {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .split-visual {
+            flex: 1;
+            position: relative;
+            height: 500px;
+            background: rgba(10, 10, 12, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .can-container-3d {
+            width: 100%;
+            height: 600px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        .hero-can {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 10;
+            filter: drop-shadow(0 0 20px rgba(var(--theme-accent-rgb), 0.4));
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+        }
+
+        .energy-glow-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(var(--theme-accent-rgb), 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 1;
+            animation: pulse-glow 4s infinite alternate;
+        }
+
+        .energy-smoke {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 50% 50%, rgba(var(--theme-accent-rgb), 0.05) 0%, transparent 60%);
+            filter: blur(20px);
+            z-index: 2;
+            opacity: 0.8;
+        }
+
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--theme-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--theme-accent);
+        }
+
+        .neon-underlined {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem !important;
+            letter-spacing: -1px;
+            color: #fff;
+        }
+
+        .neon-underlined::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--theme-accent);
+            box-shadow: 0 0 15px var(--theme-accent);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .split-section.active .neon-underlined::after {
+            transform: scaleX(1);
+        }
+
+        .text-glow {
+            color: var(--text-main);
+            text-shadow: 0 0 10px rgba(var(--theme-accent-rgb), 0.8), 0 0 20px rgba(var(--theme-accent-rgb), 0.4);
+            font-weight: 600;
+        }
+
+        .energy-feature-1:hover .hero-can {
+            filter: drop-shadow(0 0 40px rgba(var(--theme-accent-rgb), 0.7));
+        }
+
+        .energy-feature-1:hover .energy-glow-bg {
+            background: radial-gradient(circle, rgba(var(--theme-accent-rgb), 0.25) 0%, transparent 70%);
+            filter: blur(50px);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .split-section.active .slide-in-right {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .energy-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(var(--theme-accent-rgb), 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--theme-accent-rgb), 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                transform: translate(-50%, -50%) scale(0.9);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        /* cinematic low core section ka jugaad */
+        .energy-core-container {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            background: transparent !important;
+            border: none !important;
+            backdrop-filter: none !important;
+        }
+
+        .core-glow-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(var(--theme-accent-rgb), 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(50px);
+            z-index: 1;
+            animation: core-breathe 6s ease-in-out infinite alternate;
+        }
+
+        .energy-sphere {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            z-index: 5;
+            background: radial-gradient(circle at 30% 30%, rgba(143, 255, 0, 0.8) 0%, rgba(var(--theme-accent-rgb), 0.4) 50%, rgba(0, 50, 0, 0.9) 100%);
+            box-shadow: 0 0 40px rgba(var(--theme-accent-rgb), 0.6), inset 0 0 40px rgba(255, 255, 255, 0.4), inset 20px 0 60px rgba(var(--theme-accent-rgb), 0.8);
+            animation: core-breathe 4s ease-in-out infinite alternate;
+            overflow: hidden;
+        }
+
+        .plasma-surface {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, transparent 0%, rgba(0, 0, 0, 0.4) 100%), repeating-radial-gradient(circle at 50% 50%, rgba(var(--theme-accent-rgb), 0.1) 0%, transparent 10%, rgba(var(--theme-accent-rgb), 0.1) 20%);
+            animation: plasma-spin 20s linear infinite;
+            border-radius: 50%;
+            mix-blend-mode: overlay;
+        }
+
+        .lightning-arc {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.8), inset 5px 0 15px var(--theme-accent);
+            transform-origin: center;
+            opacity: 0;
+            z-index: 6;
+        }
+
+        .arc-1 {
+            animation: flash-arc 3s infinite;
+        }
+
+        .arc-2 {
+            animation: flash-arc 4s infinite 1.5s;
+            width: 90%;
+            height: 90%;
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        .core-orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            border: 1px solid rgba(var(--theme-accent-rgb), 0.2);
+            transform: translate(-50%, -50%) rotateX(70deg);
+            z-index: 2;
+        }
+
+        .ring-1 {
+            width: 450px;
+            height: 450px;
+            border-left-color: var(--theme-accent);
+            border-right-color: var(--theme-accent);
+            animation: orbit-spin-1 15s linear infinite;
+        }
+
+        .ring-2 {
+            width: 350px;
+            height: 350px;
+            border-top-color: var(--theme-accent);
+            border-bottom-color: var(--theme-accent);
+            animation: orbit-spin-2 10s linear infinite reverse;
+        }
+
+        .core-orbit-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+            perspective: 800px;
+        }
+
+        .orbit-particle {
+            position: absolute;
+            background: var(--theme-accent);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--theme-accent);
+            top: 50%;
+            left: 50%;
+            transform-style: preserve-3d;
+        }
+
+        .energy-feature-2:hover .energy-sphere {
+            box-shadow: 0 0 60px rgba(var(--theme-accent-rgb), 0.9), inset 0 0 50px rgba(255, 255, 255, 0.6), inset 20px 0 80px rgba(var(--theme-accent-rgb), 1);
+            transform: scale(1.05);
+        }
+
+        .energy-feature-2:hover .core-glow-bg {
+            background: radial-gradient(circle, rgba(var(--theme-accent-rgb), 0.3) 0%, transparent 70%);
+            filter: blur(60px);
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        .energy-feature-2.active .core-orbit-ring {
+            animation-duration: 5s;
+        }
+
+        .text-glow-large {
+            font-size: clamp(2.8rem, 10vw, 4.5rem) !important;
+        }
+
+        .neon-underlined-thin {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem !important;
+            letter-spacing: -1px;
+            color: #fff;
+        }
+
+        .neon-underlined-thin::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--theme-accent);
+            box-shadow: 0 0 10px var(--theme-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+        }
+
+        .split-section.active .neon-underlined-thin::after {
+            transform: scaleX(1);
+        }
+
+        .stagger-line {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .split-section.active .stagger-line:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+
+        .split-section.active .stagger-line {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .energy-feature-2::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, rgba(0, 30, 0, 0.3) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes core-breathe {
+            0% {
+                transform: translate(-50%, -50%) scale(0.95);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        @keyframes plasma-spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes flash-arc {
+
+            0%,
+            90%,
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8) rotate(random(360deg));
+            }
+
+            95% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotate(random(360deg));
+            }
+        }
+
+        @keyframes orbit-spin-1 {
+            0% {
+                transform: translate(-50%, -50%) rotateX(70deg) rotateZ(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg);
+            }
+        }
+
+        @keyframes orbit-spin-2 {
+            0% {
+                transform: translate(-50%, -50%) rotateX(60deg) rotateY(20deg) rotateZ(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotateX(60deg) rotateY(20deg) rotateZ(-360deg);
+            }
+        }
+
+        @media (max-width:900px) {
+            .energy-page {
+                padding-top: 80px;
+            }
+
+            .energy-hero {
+                margin-bottom: 60px;
+            }
+
+            .split-section,
+            .split-section:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+                padding: 0 5vw;
+                margin-bottom: 80px;
+            }
+
+            .split-content h2 {
+                margin-bottom: 1rem;
+            }
+
+            .split-content p {
+                margin: 0 auto;
+            }
+
+            .split-visual {
+                width: 100%;
+                height: 350px !important;
+                min-height: 350px;
+                overflow: visible !important;
+                order: -1;
+            }
+
+            .split-section:nth-child(even) .split-visual {
+                order: -1;
+            }
+
+            .can-container-3d {
+                height: 350px !important;
+                min-height: 350px !important;
+            }
+
+            .hero-can {
+                display: block !important;
+                min-height: 320px !important;
+                height: 320px !important;
+                width: 100% !important;
+            }
+
+            .energy-core-container {
+                height: 350px !important;
+            }
+
+            .energy-sphere {
+                width: 140px;
+                height: 140px;
+            }
+
+            .core-orbit-ring {
+                width: 280px !important;
+                height: 280px !important;
+            }
+
+            .ring-2 {
+                width: 220px !important;
+                height: 220px !important;
+            }
+
+            .glow-orb {
+                width: 200vw;
+                height: 200vw;
+            }
+        }
+    </style>
+    <script src="theme-manager.js"></script>
+</head>
+
+<body class="energy-page-bg">
+    <nav class="glass-nav visible" id="main-nav"><a href="index.html" class="logo"><img
+                src="monsterlogo/[CITYPNG.COM]HD Monster Energy Logo PNG - 2000x2000.png" alt="Monster Energy"></a>
+        <div class="nav-links" id="nav-links"><a href="index.html">Overview</a><a href="energy.html">Energy</a><a
+                href="ingredients.html">Ingredients</a><a href="performance.html">Performance</a><a
+                href="flavor.html">Flavor</a><a href="engineers.html">Engineers</a><a
+                href="https://www.monsterenergy.com" target="_blank">Buy</a><a href="https://www.monsterenergy.com"
+                target="_blank" class="mobile-cta">Unleash Energy</a></div><button class="menu-toggle"
+            id="mobile-menu-btn" aria-label="Toggle Menu"><span></span><span></span><span></span></button><a
+            href="https://www.monsterenergy.com" target="_blank" class="btn-cta">Unleash Energy</a>
+    </nav>
+    <div class="glow-orb"></div>
+    <main class="energy-page">
+        <section class="energy-hero gs-reveal">
+            <h1>PURE ENERGY</h1>
+            <p>The science of extreme momentum</p>
+        </section>
+        <section class="split-section gs-reveal energy-feature-1">
+            <div class="split-visual can-container-3d">
+                <script type="module"
+                    src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+                <div class="energy-glow-bg"></div>
+                <div class="energy-smoke"></div>
+                <div class="particles-container"></div><model-viewer src="originalgreen.glb" auto-rotate
+                    rotation-per-second="10deg" camera-controls disable-zoom disable-pan shadow-intensity="0"
+                    exposure="1" environment-image="neutral" id="monster-can-model" interaction-prompt="none"
+                    camera-orbit="0deg 85deg 105%" class="hero-can"
+                    style="width: 100%; height: 400px; min-height: 400px; display: block;"></model-viewer>
+            </div>
+            <div class="split-content slide-in-right">
+                <h2 class="neon-underlined">LIQUID ADRENALINE</h2>
+                <p>We didn't just create a drink; we <span class="text-glow">engineered</span> a catalyst. Monster
+                    Energy represents the pinnacle of <span class="text-glow">energy matrix</span> formulation, designed
+                    specifically to push the boundaries of human potential and sustained <span class="text-glow">extreme
+                        output</span>.</p>
+            </div>
+        </section>
+        <section class="split-section gs-reveal energy-feature-2">
+            <div class="split-content slide-up-stagger">
+                <h2 class="neon-underlined-thin text-glow-large">SUSTAINED GRIND</h2>
+                <p class="stagger-line">Zero crash. Pure focus. Our legendary blend integrates smoothly into your
+                    system, providing an</p>
+                <p class="stagger-line">elevated baseline that keeps you sharp, reactive, and relentless throughout the
+                    darkest hours of</p>
+                <p class="stagger-line">your <span class="text-glow">grind</span>.</p>
+            </div>
+            <div class="split-visual energy-core-container">
+                <div class="core-glow-bg"></div>
+                <div class="energy-sphere">
+                    <div class="plasma-surface"></div>
+                    <div class="core-particles-inner"></div>
+                    <div class="lightning-arc arc-1"></div>
+                    <div class="lightning-arc arc-2"></div>
+                </div>
+                <div class="core-orbit-ring ring-1"></div>
+                <div class="core-orbit-ring ring-2"></div>
+                <div class="core-orbit-particles"></div>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="lenis-init.js"></script>
+    <script>gsap.registerPlugin(ScrollTrigger);
+        // sections ko reveal karne ka script
+        const reveals = gsap.utils.toArray('.gs-reveal');
+        reveals.forEach((elem) => { gsap.fromTo(elem, { autoAlpha: 0, y: 100 }, { autoAlpha: 1, y: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: elem, start: "top 80%", toggleActions: "play none none reverse" } }); });
+        const energyHeroCan = document.querySelector('#monster-can-model'), energyGlowBg = document.querySelector('.energy-glow-bg');
+        if (energyHeroCan) { gsap.fromTo(energyHeroCan, { scale: 0.8, rotationY: -15 }, { scale: 1, rotationY: 0, ease: "power2.out", scrollTrigger: { trigger: ".energy-feature-1", start: "top 70%", end: "bottom 30%", scrub: 1 } }); }
+        if (energyGlowBg) { gsap.to(energyGlowBg, { scale: 1.2, opacity: 0.8, scrollTrigger: { trigger: ".energy-feature-1", start: "top 80%", end: "bottom 20%", scrub: 1 } }); }
+        ScrollTrigger.create({ trigger: ".energy-feature-1", start: "top 60%", onEnter: () => document.querySelector('.energy-feature-1').classList.add('active'), onLeaveBack: () => document.querySelector('.energy-feature-1').classList.remove('active') });
+        gsap.to(".glow-orb", { yPercent: 50, ease: "none", scrollTrigger: { trigger: ".energy-page", start: "top top", end: "bottom top", scrub: true } });
+        const particlesContainer = document.querySelector('.particles-container');
+        const themeStore = typeof getActiveTheme === 'function' ? getActiveTheme() : { particleType: 'sparks', accent: 'var(--theme-accent)' };
+        let numParticles = themeStore.particleType === 'mist' ? 50 : 30;
+        if (particlesContainer) { for (let i = 0; i < numParticles; i++) { createParticle(particlesContainer, true); } }
+        function createParticle(container, initial = false) { const particle = document.createElement('div'); particle.classList.add('particle'); const type = typeof getActiveTheme === 'function' ? getActiveTheme().particleType : 'sparks', color = typeof getActiveTheme === 'function' ? getActiveTheme().accent : 'var(--theme-accent)'; if (type === 'sparks') { const size = Math.random() * 4 + 1; particle.style.width = size + 'px'; particle.style.height = (Math.random() * 10 + 5) + 'px'; particle.style.background = color; particle.style.boxShadow = '0 0 10px ' + color; particle.style.left = Math.random() * 100 + '%'; particle.style.top = initial ? Math.random() * 100 + '%' : (Math.random() * 20 + 80) + '%'; particle.style.opacity = Math.random() * 0.5 + 0.2; container.appendChild(particle); gsap.to(particle, { y: -100 - (Math.random() * 100), x: "+=" + (Math.random() * 40 - 20), opacity: 0, scale: 0, duration: Math.random() * 3 + 2, ease: "power1.out", onComplete: () => { particle.remove(); createParticle(container); } }); } else if (type === 'mist') { const size = Math.random() * 12 + 6; particle.style.width = size + 'px'; particle.style.height = size + 'px'; particle.style.background = 'white'; particle.style.boxShadow = '0 0 20px 10px rgba(255,255,255,0.2)'; particle.style.filter = 'blur(4px)'; particle.style.left = Math.random() * 100 + '%'; particle.style.top = initial ? Math.random() * 100 + '%' : '-10%'; particle.style.opacity = Math.random() * 0.2 + 0.1; container.appendChild(particle); gsap.to(particle, { y: "+=" + (Math.random() * 150 + 50), x: "+=" + (Math.random() * 100 - 50), opacity: 0, duration: Math.random() * 6 + 4, ease: "sine.inOut", onComplete: () => { particle.remove(); createParticle(container); } }); } else if (type === 'splash') { const size = Math.random() * 6 + 2; particle.style.width = size + 'px'; particle.style.height = size + 'px'; particle.style.background = color; particle.style.boxShadow = '0 0 12px ' + color; particle.style.left = Math.random() * 100 + '%'; particle.style.top = initial ? Math.random() * 100 + '%' : '-10%'; particle.style.opacity = Math.random() * 0.6 + 0.2; container.appendChild(particle); gsap.to(particle, { y: "+=" + (Math.random() * 200 + 100), x: "+=" + (Math.random() * 80 - 40), opacity: 0, scale: Math.random() * 1.5, duration: Math.random() * 5 + 3, ease: "power2.inOut", onComplete: () => { particle.remove(); createParticle(container); } }); } }
+        window.addEventListener('themeChanged', (e) => { const theme = e.detail, modelViewer = document.getElementById('monster-can-model'); if (modelViewer && theme.model) { gsap.to(modelViewer, { opacity: 0, duration: 0.3, onComplete: () => { modelViewer.src = theme.model; gsap.to(modelViewer, { opacity: 1, duration: 0.5, delay: 0.2 }); } }); } if (particlesContainer) { particlesContainer.innerHTML = ''; const newNumParticles = theme.particleType === 'mist' ? 50 : 30; for (let i = 0; i < newNumParticles; i++) { createParticle(particlesContainer, true); } } });
+        ScrollTrigger.create({ trigger: ".energy-feature-2", start: "top 60%", onEnter: () => document.querySelector('.energy-feature-2').classList.add('active'), onLeaveBack: () => document.querySelector('.energy-feature-2').classList.remove('active') });
+        const energyCore = document.querySelector('.energy-feature-2 .energy-sphere');
+        if (energyCore) { gsap.fromTo(energyCore, { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.5, ease: "power3.out", scrollTrigger: { trigger: ".energy-feature-2", start: "top 70%", end: "top 30%", toggleActions: "play none none reverse" } }); }
+        const orbitParticlesContainer = document.querySelector('.core-orbit-particles');
+        if (orbitParticlesContainer) { for (let i = 0; i < 20; i++) { createOrbitParticle(orbitParticlesContainer); } }
+        // energy core ki orbit rings ghumao
+        function createOrbitParticle(container) { const particle = document.createElement('div'); particle.classList.add('orbit-particle'); const size = Math.random() * 4 + 2, distance = Math.random() * 150 + 100, duration = Math.random() * 4 + 3, angle = Math.random() * Math.PI * 2; particle.style.width = `${size}px`; particle.style.height = `${size}px`; const startX = Math.cos(angle) * distance, startY = Math.sin(angle) * distance, startZ = (Math.random() - 0.5) * 100; gsap.set(particle, { x: startX, y: startY, z: startZ, opacity: 0 }); container.appendChild(particle); gsap.to(particle, { opacity: Math.random() * 0.5 + 0.3, duration: duration / 2, yoyo: true, repeat: 1, ease: "power1.inOut" }); gsap.to(particle, { x: "-=" + (Math.random() * 100 - 50), y: "-=" + (Math.random() * 100 - 50), z: "+=" + (Math.random() * 100 - 50), duration: duration, ease: "sine.inOut", onComplete: () => { particle.remove(); createOrbitParticle(container); } }); }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="monsterlogo/monsterlogooforwebsitetop.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Energy | Flavors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-nav {
+            transform: translateY(0) !important;
+            background: rgba(5, 5, 5, 0.92);
+        }
+
+        .flavor-page {
+            min-height: 100vh;
+            padding: 100px 0 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: transparent !important;
+        }
+
+        .bg-blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.05;
+            pointer-events: none;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: background 0.8s ease;
+            z-index: 0;
+        }
+
+        .flavor-header {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 1rem;
+        }
+
+        .flavor-header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: white;
+            letter-spacing: 0.08em;
+            line-height: 1;
+        }
+
+        .flavor-header p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-top: 0.4rem;
+        }
+
+        .flavor-counter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.2em;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 0.5rem;
+        }
+
+        .flavor-counter span {
+            color: var(--theme-accent);
+            transition: color 0.5s ease;
+        }
+
+        /* carousel row */
+        .carousel-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1000px;
+            padding: 0 2rem;
+        }
+
+        /* arrow buttons */
+        .arrow-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 2px solid var(--theme-accent);
+            background: transparent;
+            color: var(--theme-accent);
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 0 15px rgba(var(--theme-accent-rgb), 0.3), inset 0 0 10px rgba(var(--theme-accent-rgb), 0.3);
+            overflow: hidden;
+        }
+
+        .arrow-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: var(--theme-accent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0.3;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .arrow-btn:hover {
+            box-shadow: 0 0 25px var(--theme-accent), inset 0 0 15px var(--theme-accent);
+            transform: scale(1.1);
+        }
+
+        .arrow-btn:hover::before {
+            transform: translate(-50%, -50%) scale(1.2);
+            animation: pulse-ring 1.5s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+        }
+
+        .arrow-btn:active {
+            transform: scale(0.95);
+        }
+
+        .arrow-btn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            transform: scale(0);
+            opacity: 1;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .arrow-btn:active::after {
+            transform: scale(1);
+            opacity: 0;
+            transition: 0s;
+        }
+
+        /* can ka container */
+        .model-wrap {
+            position: relative;
+            width: 320px;
+            height: 460px;
+            flex-shrink: 0;
+            perspective: 1000px;
+        }
+
+        /* neeche wala glow ring */
+        .platform {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%) rotateX(70deg);
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 2px solid var(--theme-accent);
+            box-shadow: 0 0 40px rgba(var(--theme-accent-rgb), 0.3), inset 0 0 20px rgba(var(--theme-accent-rgb), 0.3);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+
+        .platform-shadow {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%) rotateX(70deg);
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--theme-accent) 0%, transparent 60%);
+            filter: blur(15px);
+            opacity: 0.2;
+            z-index: 0;
+            transition: all 0.5s ease;
+        }
+
+        .model-wrap:hover .platform {
+            box-shadow: 0 0 60px var(--theme-accent), inset 0 0 30px var(--theme-accent);
+        }
+
+        .model-wrap:hover .platform-shadow {
+            opacity: 0.5;
+            filter: blur(25px);
+        }
+
+        /* can float animation */
+        .model-float {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(1deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        model-viewer {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            --poster-color: transparent;
+            border: none;
+            outline: none;
+            line-height: 0;
+            font-size: 0;
+            transition: filter 0.3s ease;
+            transform: scale(1.0) translateY(5%);
+        }
+
+        .model-wrap:hover model-viewer {
+            filter: drop-shadow(0 0 20px rgba(var(--theme-accent-rgb), 0.3));
+        }
+
+        .model-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 4;
+        }
+
+        .model-overlay.show {
+            opacity: 1;
+        }
+
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 3px solid rgba(255, 255, 255, 0.08);
+            border-top-color: var(--theme-accent);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            transition: border-top-color 0.5s ease;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* slide transitions */
+        .model-float.slide-out-left {
+            animation: slideOutLeft 0.4s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+        }
+
+        .model-float.slide-out-right {
+            animation: slideOutRight 0.4s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+        }
+
+        .model-float.slide-in-left {
+            animation: slideInLeft 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .model-float.slide-in-right {
+            animation: slideInRight 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes slideOutLeft {
+            to {
+                transform: translate3d(-150px, 0, 0) scale(0.85) rotate(-15deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideOutRight {
+            to {
+                transform: translate3d(150px, 0, 0) scale(0.85) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translate3d(150px, 0, 0) scale(0.85) rotate(15deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translate3d(-150px, 0, 0) scale(0.85) rotate(-15deg);
+                opacity: 0;
+            }
+
+            to {
+                transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* flavor info neeche dikhega */
+        .flavor-info {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            margin-top: 1.5rem;
+            max-width: 520px;
+            padding: 0 1.5rem;
+        }
+
+        .flavor-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--theme-accent);
+            transition: color 0.5s ease;
+            margin-bottom: 0.4rem;
+        }
+
+        .flavor-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            color: white;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            margin-bottom: 0.8rem;
+        }
+
+        .flavor-desc {
+            font-size: 0.92rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        /* stats pills */
+        .stats-row {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--accent-dim, rgba(255, 255, 255, 0.08));
+            border-radius: 12px;
+            padding: 0.8rem 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-pill:hover {
+            border-color: var(--theme-accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px var(--accent-dim, rgba(var(--theme-accent-rgb), 0.2));
+        }
+
+        .stat-icon {
+            font-size: 1.4rem;
+            opacity: 0.8;
+        }
+
+        .stat-text {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .stat-val {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            color: var(--theme-accent);
+            transition: color 0.5s ease;
+            line-height: 1;
+        }
+
+        .stat-lbl {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 2px;
+        }
+
+        .buy-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            padding: 0.85rem 2.2rem;
+            background: transparent;
+            color: var(--theme-accent);
+            border: 2px solid var(--theme-accent);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 0.12em;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 900;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .buy-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-20deg);
+            transition: none;
+            z-index: -1;
+        }
+
+        .buy-btn:hover {
+            background: var(--theme-accent);
+            color: #060a06;
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 10px 30px var(--accent-dim, rgba(var(--theme-accent-rgb), 0.4));
+        }
+
+        .buy-btn:hover::before {
+            animation: btn-flash 0.6s ease-out;
+        }
+
+        @keyframes btn-flash {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 200%;
+            }
+        }
+
+        .buy-btn:active {
+            transform: scale(0.95);
+        }
+
+        .ambient-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .dot-row {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            transition: background 0.4s ease, transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: var(--theme-accent);
+            transform: scale(1.4);
+            box-shadow: 0 0 8px var(--theme-accent);
+        }
+
+        .flavor-info.fade-out {
+            animation: infoOut 0.25s ease forwards;
+        }
+
+        .flavor-info.fade-in {
+            animation: infoIn 0.35s ease forwards;
+        }
+
+        @keyframes infoOut {
+            to {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+        }
+
+        @keyframes infoIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .key-hint {
+            position: relative;
+            z-index: 2;
+            margin-top: 1.2rem;
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* mobile responsive */
+        @media (max-width:768px) {
+            .flavor-page {
+                padding-top: 60px;
+                justify-content: flex-start;
+            }
+
+            .flavor-header {
+                margin-top: 20px;
+                margin-bottom: 0.5rem;
+            }
+
+            .carousel-row {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0 1rem;
+                height: auto;
+            }
+
+            .model-wrap {
+                width: 100%;
+                max-width: 220px;
+                height: 320px;
+                margin: 1rem auto;
+            }
+
+            .arrow-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            #btnLeft {
+                left: 10px;
+            }
+
+            #btnRight {
+                right: 10px;
+            }
+
+            .platform {
+                width: 160px;
+                height: 160px;
+            }
+
+            .platform-shadow {
+                width: 200px;
+                height: 200px;
+            }
+
+            .flavor-info {
+                padding: 0 1.5rem;
+                margin-top: 1rem;
+            }
+
+            .flavor-name {
+                font-size: 2.8rem;
+            }
+
+            .stats-row {
+                gap: 0.8rem;
+            }
+
+            .stat-pill {
+                padding: 0.6rem 1rem;
+                border-radius: 10px;
+            }
+
+            .stat-val {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+    <script src="theme-manager.js"></script>
+</head>
+
+<body class="flavors-page-bg">
+    <nav class="glass-nav visible" id="main-nav"><a href="index.html" class="logo"><img
+                src="monsterlogo/[CITYPNG.COM]HD Monster Energy Logo PNG - 2000x2000.png" alt="Monster Energy"></a>
+        <div class="nav-links" id="nav-links"><a href="index.html">Overview</a><a href="energy.html">Energy</a><a
+                href="ingredients.html">Ingredients</a><a href="performance.html">Performance</a><a href="flavor.html"
+                class="active">Flavors</a><a href="engineers.html">Engineers</a><a href="https://www.monsterenergy.com"
+                target="_blank">Buy</a><a href="https://www.monsterenergy.com" target="_blank"
+                class="mobile-cta">Unleash Energy</a></div><button class="menu-toggle" id="mobile-menu-btn"
+            aria-label="Toggle Menu"><span></span><span></span><span></span></button><a
+            href="https://www.monsterenergy.com" target="_blank" class="btn-cta">Unleash Energy</a>
+    </nav>
+    <div class="bg-blob" id="bgBlob"></div>
+    <main class="flavor-page" style="background: transparent !important; background-color: transparent !important;">
+        <div class="ambient-particles" id="ambientParticles"></div>
+        <div class="flavor-header">
+            <h1>CHOOSE YOUR BEAST</h1>
+            <p>Find your flavor</p>
+        </div>
+        <div class="flavor-counter"><span id="currentNum">01</span> / <span id="totalNum">03</span></div>
+        <div class="carousel-row"><button class="arrow-btn" id="btnLeft" aria-label="Previous flavor">&#8592;</button>
+            <div class="model-wrap">
+                <div class="platform-shadow"></div>
+                <div class="platform"></div>
+                <div class="model-float" id="modelFloat"><model-viewer id="flavorViewer" src="originalgreen.glb"
+                        alt="Monster Energy Can" auto-rotate rotation-per-second="28deg" camera-controls disable-zoom
+                        min-camera-orbit="auto auto 95%" max-camera-orbit="auto auto 95%" exposure="1.2"
+                        shadow-intensity="2" shadow-softness="0.5" environment-image="neutral" loading="eager"
+                        reveal="auto" interaction-prompt="none"></model-viewer></div>
+                <div class="model-overlay" id="modelOverlay">
+                    <div class="spinner" id="spinner"></div>
+                </div>
+            </div><button class="arrow-btn" id="btnRight" aria-label="Next flavor">&#8594;</button>
+        </div>
+        <div class="flavor-info" id="flavorInfo">
+            <div class="flavor-tag" id="flavorTag">THE CLASSIC</div>
+            <div class="flavor-name" id="flavorName">ORIGINAL GREEN</div>
+            <div class="flavor-desc" id="flavorDesc">The one that started it all. Bold, full-flavored and
+                unapologetically intense. The green beast that redefined what energy drinks could be.</div>
+            <div class="stats-row">
+                <div class="stat-pill"><span class="stat-icon">⚡</span>
+                    <div class="stat-text"><span class="stat-val" id="statCaffeine">160</span><span class="stat-lbl">mg
+                            Caffeine</span></div>
+                </div>
+                <div class="stat-pill"><span class="stat-icon">🔥</span>
+                    <div class="stat-text"><span class="stat-val" id="statCalories">210</span><span
+                            class="stat-lbl">Calories</span></div>
+                </div>
+                <div class="stat-pill"><span class="stat-icon">💧</span>
+                    <div class="stat-text"><span class="stat-val" id="statSugar">54g</span><span
+                            class="stat-lbl">Sugar</span></div>
+                </div>
+            </div><a href="https://www.monsterenergy.com/en-in/" target="_blank" class="buy-btn">⚡ BUY NOW</a>
+        </div>
+        <div class="dot-row" id="dotRow"></div>
+        <div class="key-hint">← → arrow keys to navigate</div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="lenis-init.js"></script><canvas id="ambient-bg-canvas"
+        style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;"></canvas>
+    <script>(function () {
+            const canvas = document.getElementById('ambient-bg-canvas'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }); const ctx = canvas.getContext('2d'); const W = () => canvas.width, H = () => canvas.height; let accentRGB = [57, 255, 20]; window.addEventListener('themeChanged', (e) => { if (e.detail && e.detail.rgb) { accentRGB = e.detail.rgb.split(',').map(s => parseInt(s.trim())); } }); const isMobile = window.innerWidth <= 768; const DUST_COUNT = isMobile ? 35 : 120; const dust = Array.from({ length: DUST_COUNT }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.3, speed: Math.random() * 0.00018 + 0.00006, angle: Math.random() * Math.PI * 2, drift: (Math.random() - 0.5) * 0.002, opacity: Math.random() * 0.5 + 0.1 })); let glowPhase = 0; let isVisible = true; document.addEventListener('visibilitychange', () => { isVisible = !document.hidden; }); function render(now) {
+                if (!isVisible) { requestAnimationFrame(render); return; } const w = W(), h = H(); ctx.clearRect(0, 0, w, h); const [r, g, b] = accentRGB;// bg glow disabled to show background image
+                glowPhase += 0.012; for (const p of dust) { p.angle += p.drift; p.x += Math.cos(p.angle) * p.speed; p.y += Math.sin(p.angle) * p.speed; if (p.x < 0) p.x = 1; if (p.x > 1) p.x = 0; if (p.y < 0) p.y = 1; if (p.y > 1) p.y = 0; ctx.globalAlpha = p.opacity; ctx.fillStyle = `rgb(${r},${g},${b})`; ctx.shadowColor = `rgb(${r},${g},${b})`; ctx.shadowBlur = 4; ctx.beginPath(); ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2); ctx.fill(); } ctx.shadowBlur = 0; ctx.globalAlpha = 1; requestAnimationFrame(render);
+            } requestAnimationFrame(render);
+        })();</script>
+    <script>// flavors ka data
+        const flavors = [{ tag: "THE CLASSIC", name: "ORIGINAL GREEN", desc: "The one that started it all. Bold, full-flavored and unapologetically intense. The green beast that redefined what energy drinks could be.", model: "originalgreen.glb", accent: "var(--theme-accent)", blob: "var(--theme-accent)", caffeine: "160", calories: "210", sugar: "54g", particleType: "sparks", themeKey: "originalgreen" }, { tag: "ZERO SUGAR", name: "ZERO ULTRA", desc: "Light, crisp and clean. Zero sugar, zero calories — all the energy with a smooth refreshing finish that keeps you locked in all day.", model: "zeroultra.glb", accent: "#c8f7ff", blob: "#a0dfff", caffeine: "140", calories: "0", sugar: "0g", particleType: "mist", themeKey: "zeroultra" }, { tag: "PACIFIC WAVE", name: "PIPELINE PUNCH", desc: "Inspired by the legendary surf break. A sweet and tangy rush of orange, passion fruit and guava — balanced for the ride of your life.", model: "pipelinepunch.glb", accent: "#ff5e78", blob: "#ff3d5a", caffeine: "160", calories: "230", sugar: "52g", particleType: "splash", themeKey: "pipelinepunch" }]; let current = 0, isAnimating = false; const viewer = document.getElementById('flavorViewer'), modelFloat = document.getElementById('modelFloat'), overlay = document.getElementById('modelOverlay'), spinner = document.getElementById('spinner'), blob = document.getElementById('bgBlob'), dotRow = document.getElementById('dotRow'), currentNum = document.getElementById('currentNum'); flavors.forEach((_, i) => { const d = document.createElement('div'); d.className = 'dot' + (i === 0 ? ' active' : ''); d.addEventListener('click', () => navigate(i > current ? 1 : -1, i)); dotRow.appendChild(d); }); document.getElementById('totalNum').textContent = String(flavors.length).padStart(2, '0');
+        // theme set karo
+        function applyTheme(f) { document.documentElement.style.setProperty('--accent', f.accent); document.documentElement.style.setProperty('--accent-dim', hexAlpha(f.accent, 0.15)); blob.style.background = f.blob; generateParticles(f.particleType, f.accent); if (typeof applyGlobalTheme === 'function') { applyGlobalTheme(f.themeKey); } } function updateInfo(f) { document.getElementById('flavorTag').textContent = f.tag; document.getElementById('flavorName').textContent = f.name; document.getElementById('flavorDesc').textContent = f.desc; document.getElementById('statCaffeine').textContent = f.caffeine; document.getElementById('statCalories').textContent = f.calories; document.getElementById('statSugar').textContent = f.sugar; currentNum.textContent = String(current + 1).padStart(2, '0'); } function updateDots() { document.querySelectorAll('.dot').forEach((d, i) => { d.classList.toggle('active', i === current); }); }
+        // next/prev flavor pe navigate karo
+        function navigate(dir, targetIndex = null) { if (isAnimating) return; isAnimating = true; const next = targetIndex !== null ? targetIndex : (current + dir + flavors.length) % flavors.length; const slideDir = targetIndex !== null ? (targetIndex > current ? 1 : -1) : dir; const f = flavors[next], outClass = slideDir >= 0 ? 'slide-out-left' : 'slide-out-right', inClass = slideDir >= 0 ? 'slide-in-left' : 'slide-in-right'; if (typeof triggerFlavorSweep === 'function') { triggerFlavorSweep(f.themeKey); } modelFloat.classList.add(outClass); const info = document.getElementById('flavorInfo'); info.classList.add('fade-out'); setTimeout(() => { current = next; document.documentElement.style.setProperty('--accent', f.accent); document.documentElement.style.setProperty('--accent-dim', hexAlpha(f.accent, 0.15)); blob.style.background = f.blob; generateParticles(f.particleType, f.accent); updateDots(); viewer.src = f.model; modelFloat.classList.remove(outClass); modelFloat.style.opacity = ''; void modelFloat.offsetWidth; modelFloat.classList.add(inClass); info.classList.remove('fade-out'); updateInfo(f); info.classList.add('fade-in'); setTimeout(() => overlay.classList.remove('show'), 4000); }, 280); setTimeout(() => { modelFloat.classList.remove(inClass); modelFloat.style.opacity = ''; document.getElementById('flavorInfo').classList.remove('fade-in'); isAnimating = false; }, 680); } document.getElementById('btnLeft').addEventListener('click', () => navigate(-1)); document.getElementById('btnRight').addEventListener('click', () => navigate(1)); document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') navigate(-1); if (e.key === 'ArrowRight') navigate(1); }); let touchStartX = 0; document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }); document.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - touchStartX; if (Math.abs(dx) > 50) navigate(dx < 0 ? 1 : -1); }); const ambientParticles = document.getElementById('ambientParticles'); let particleTweens = [], isHovered = false; function generateParticles(type, color) { particleTweens.forEach(t => t.kill()); particleTweens = []; ambientParticles.innerHTML = ''; const num = type === 'mist' ? 50 : (type === 'sparks' ? 40 : 35); for (let i = 0; i < num; i++) { const p = document.createElement('div'); p.style.position = 'absolute'; p.style.borderRadius = '50%'; if (type === 'sparks') { p.style.width = Math.random() * 3 + 1 + 'px'; p.style.height = Math.random() * 15 + 5 + 'px'; p.style.background = color; p.style.boxShadow = `0 0 10px ${color}`; p.style.left = Math.random() * 100 + '%'; p.style.top = Math.random() * 100 + '%'; p.style.opacity = Math.random() * 0.8 + 0.2; ambientParticles.appendChild(p); animateSpark(p); } else if (type === 'mist') { p.style.width = Math.random() * 8 + 4 + 'px'; p.style.height = p.style.width; p.style.background = 'white'; p.style.boxShadow = `0 0 20px 10px rgba(255,255,255,0.2)`; p.style.filter = 'blur(4px)'; p.style.left = Math.random() * 100 + '%'; p.style.top = Math.random() * 100 + '%'; p.style.opacity = Math.random() * 0.3 + 0.1; ambientParticles.appendChild(p); animateMist(p); } else if (type === 'splash') { p.style.width = Math.random() * 6 + 2 + 'px'; p.style.height = p.style.width; p.style.background = color; p.style.boxShadow = `0 0 12px ${color}`; p.style.left = Math.random() * 100 + '%'; p.style.top = Math.random() * 100 + '%'; p.style.opacity = Math.random() * 0.6 + 0.2; ambientParticles.appendChild(p); animateSplash(p); } } } function animateSpark(p) { const h = window.innerHeight; const tween = gsap.to(p, { y: "-=" + (Math.random() * 200 + 100), x: "+=" + (Math.random() * 40 - 20), opacity: 0, scale: 0, duration: Math.random() * 3 + 2, ease: "power1.out", onComplete: () => { gsap.set(p, { y: Math.random() * h, x: Math.random() * window.innerWidth, opacity: Math.random() * 0.8 + 0.2, scale: 1 }); animateSpark(p); } }); tween.timeScale(isHovered ? 2 : 1); particleTweens.push(tween); } function animateMist(p) { const h = window.innerHeight; const tween = gsap.to(p, { y: "+=" + (Math.random() * 150 + 50), x: "+=" + (Math.random() * 100 - 50), opacity: 0, duration: Math.random() * 5 + 5, ease: "sine.inOut", onComplete: () => { gsap.set(p, { y: Math.random() * -100, x: Math.random() * window.innerWidth, opacity: Math.random() * 0.3 + 0.1 }); animateMist(p); } }); tween.timeScale(isHovered ? 2 : 1); particleTweens.push(tween); } function animateSplash(p) { const h = window.innerHeight; const tween = gsap.to(p, { y: "-=" + (Math.random() * 120 + 60), x: "+=" + (Math.random() * 80 - 40), opacity: 0, scale: Math.random() * 1.5, duration: Math.random() * 4 + 3, ease: "power2.out", onComplete: () => { gsap.set(p, { y: h + 20, x: Math.random() * window.innerWidth, opacity: Math.random() * 0.6 + 0.2, scale: 1 }); animateSplash(p); } }); tween.timeScale(isHovered ? 2 : 1); particleTweens.push(tween); } const wrap = document.querySelector('.model-wrap'); if (wrap) { wrap.addEventListener('mouseenter', () => { isHovered = true; particleTweens.forEach(t => gsap.to(t, { timeScale: 2, duration: 0.5 })); }); wrap.addEventListener('mouseleave', () => { isHovered = false; particleTweens.forEach(t => gsap.to(t, { timeScale: 1, duration: 0.5 })); }); }
+        // chalo shuru karte hai
+        applyTheme(flavors[0]); gsap.from('.flavor-header', { duration: 1, y: -40, opacity: 0, ease: 'power3.out', delay: 0.2 }); gsap.from('.carousel-row', { duration: 1.1, scale: 0.92, opacity: 0, ease: 'power2.out', delay: 0.35 }); gsap.from('#flavorInfo', { duration: 0.8, y: 30, opacity: 0, ease: 'power2.out', delay: 0.55 }); gsap.from('.dot-row', { duration: 0.6, y: 10, opacity: 0, ease: 'power2.out', delay: 0.7 }); function hexAlpha(hex, a) { const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16); return `rgba(${r},${g},${b},${a})`; }</script>
+</body>
+
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" type="image/png" href="monsterlogo/monsterlogooforwebsitetop.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Energy | Energy Engineers</title>
+    <meta name="description" content="Meet the engineers behind the Monster Energy experience.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Bebas+Neue&display=swap"
+        rel="stylesheet">
+    <script src="theme-manager.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            background: #040606;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .eng-stage {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            overflow-x: hidden;
+            padding: 100px 0 60px 0;
+        }
+
+        #bg-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .eng-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .eng-heading {
+            text-align: center;
+        }
+
+        .eng-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.6rem, 6vw, 5.5rem);
+            color: #fff;
+            letter-spacing: 0.12em;
+            line-height: 1;
+            text-shadow: 0 0 25px rgba(var(--theme-accent-rgb), 0.9), 0 0 60px rgba(var(--theme-accent-rgb), 0.4);
+            animation: titleFlicker 8s infinite alternate;
+        }
+
+        @keyframes titleFlicker {
+
+            0%,
+            80%,
+            82%,
+            84%,
+            100% {
+                text-shadow: 0 0 25px rgba(var(--theme-accent-rgb), 0.9), 0 0 60px rgba(var(--theme-accent-rgb), 0.4);
+            }
+
+            81%,
+            83% {
+                text-shadow: 0 0 8px rgba(var(--theme-accent-rgb), 0.3);
+            }
+        }
+
+        .eng-line {
+            height: 2px;
+            width: 60%;
+            max-width: 400px;
+            margin: 0.9rem auto 0;
+            background: linear-gradient(90deg, transparent, var(--theme-accent), #fff 50%, var(--theme-accent), transparent);
+            box-shadow: 0 0 12px var(--theme-accent), 0 0 28px rgba(var(--theme-accent-rgb), 0.5);
+            border-radius: 2px;
+            animation: linePulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes linePulse {
+            from {
+                opacity: 0.7;
+                box-shadow: 0 0 8px var(--theme-accent);
+            }
+
+            to {
+                opacity: 1;
+                box-shadow: 0 0 20px var(--theme-accent), 0 0 40px rgba(var(--theme-accent-rgb), 0.6);
+            }
+        }
+
+        .eng-subtitle {
+            margin-top: 0.85rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .portraits-row {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        #connector-canvas {
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .portrait-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.4rem;
+            cursor: pointer;
+        }
+
+        .portrait-ring-wrap {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            will-change: transform;
+        }
+
+        .ring-glow {
+            position: absolute;
+            inset: -30px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--theme-accent-rgb), 0.22) 0%, transparent 70%);
+            animation: glowBreathe 3.5s ease-in-out infinite;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        .portrait-block:hover .ring-glow {
+            animation-duration: 1.2s;
+        }
+
+        @keyframes glowBreathe {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.12);
+                opacity: 1;
+            }
+        }
+
+        .ring-base {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(var(--theme-accent-rgb), 0.18);
+        }
+
+        .ring-arc {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: linear-gradient(#040606, #040606) padding-box, conic-gradient(var(--theme-accent) 0deg, rgba(var(--theme-accent-rgb), 0.3) 90deg, transparent 160deg, transparent 260deg, rgba(var(--theme-accent-rgb), 0.3) 330deg, var(--theme-accent) 360deg) border-box;
+            animation: arcSpin 4s linear infinite;
+            will-change: transform;
+        }
+
+        .portrait-block:hover .ring-arc {
+            animation-duration: 1.5s;
+        }
+
+        @keyframes arcSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .ring-arc-2 {
+            position: absolute;
+            inset: 8px;
+            border-radius: 50%;
+            border: 1.5px solid transparent;
+            background: linear-gradient(#040606, #040606) padding-box, conic-gradient(transparent 0deg, rgba(var(--theme-accent-rgb), 0.6) 120deg, transparent 180deg, transparent 300deg, rgba(var(--theme-accent-rgb), 0.4) 360deg) border-box;
+            animation: arcSpin 6s linear infinite reverse;
+            will-change: transform;
+        }
+
+        .portrait-block:hover .ring-arc-2 {
+            animation-duration: 2s;
+        }
+
+        .portrait-photo {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 3px solid rgba(var(--theme-accent-rgb), 0.5);
+            filter: brightness(0.82) contrast(1.2) saturate(0.6);
+            transition: filter 0.5s ease, box-shadow 0.5s ease;
+            box-shadow: 0 0 0 3px rgba(var(--theme-accent-rgb), 0.12), 0 0 24px rgba(var(--theme-accent-rgb), 0.3);
+        }
+
+        .portrait-block:hover .portrait-photo {
+            filter: brightness(0.95) contrast(1.15) saturate(0.8);
+            box-shadow: 0 0 0 4px rgba(var(--theme-accent-rgb), 0.45), 0 0 40px rgba(var(--theme-accent-rgb), 0.65), 0 0 80px rgba(var(--theme-accent-rgb), 0.25);
+        }
+
+        .portrait-info {
+            text-align: center;
+        }
+
+        .portrait-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.6rem;
+            letter-spacing: 0.1em;
+            color: #fff;
+            text-shadow: 0 0 16px rgba(var(--theme-accent-rgb), 0.5);
+        }
+
+        .portrait-role {
+            font-size: 0.68rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--theme-accent);
+            margin-top: 0.2rem;
+        }
+
+        .linkedin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.75rem;
+            padding: 0.5rem 1.4rem;
+            border: 1.5px solid rgba(var(--theme-accent-rgb), 0.45);
+            border-radius: 999px;
+            color: var(--theme-accent);
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            background: rgba(var(--theme-accent-rgb), 0.04);
+            position: relative;
+            overflow: hidden;
+            transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .linkedin-link::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--theme-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .linkedin-link:hover {
+            color: #040606;
+            border-color: var(--theme-accent);
+            box-shadow: 0 0 18px rgba(var(--theme-accent-rgb), 0.45);
+        }
+
+        .linkedin-link:hover::before {
+            transform: scaleX(1);
+        }
+
+        .linkedin-link svg,
+        .linkedin-link span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .eng-footer {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.72rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.18);
+            z-index: 2;
+            white-space: nowrap;
+        }
+
+        @media (max-width:768px) {
+            .eng-title {
+                font-size: clamp(2.2rem, 10vw, 3rem);
+            }
+
+            .portraits-row {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            #connector-canvas {
+                transform: rotate(90deg);
+                height: 80px !important;
+                width: 80px !important;
+                margin: -20px 0;
+                transform-origin: center;
+            }
+
+            .eng-content {
+                gap: 2rem;
+            }
+
+            .eng-stage {
+                padding-bottom: 80px;
+            }
+
+            .eng-footer {
+                bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="engineers-page-bg">
+    <nav class="glass-nav visible" id="main-nav"><a href="index.html" class="logo"><img
+                src="monsterlogo/[CITYPNG.COM]HD Monster Energy Logo PNG - 2000x2000.png" alt="Monster Energy"></a>
+        <div class="nav-links" id="nav-links"><a href="index.html">Overview</a><a href="energy.html">Energy</a><a
+                href="ingredients.html">Ingredients</a><a href="performance.html">Performance</a><a
+                href="flavor.html">Flavor</a><a href="engineers.html" class="active">Engineers</a><a
+                href="https://www.monsterenergy.com" target="_blank">Buy</a><a href="https://www.monsterenergy.com"
+                target="_blank" class="mobile-cta">Unleash Energy</a></div><button class="menu-toggle"
+            id="mobile-menu-btn" aria-label="Toggle Menu"><span></span><span></span><span></span></button><a
+            href="https://www.monsterenergy.com" target="_blank" class="btn-cta">Unleash Energy</a>
+    </nav>
+    <div class="eng-stage"><canvas id="bg-canvas"></canvas>
+        <div class="eng-content">
+            <div class="eng-heading">
+                <h1 class="eng-title">The Energy Engineers</h1>
+                <div class="eng-line"></div>
+                <p class="eng-subtitle">Crafted with caffeine and code.</p>
+            </div>
+            <div class="engineers-showcase">
+                <div class="portraits-row">
+                    <div class="portrait-block" id="block-aviral">
+                        <div class="portrait-ring-wrap">
+                            <div class="ring-glow"></div>
+                            <div class="ring-base"></div>
+                            <div class="ring-arc"></div>
+                            <div class="ring-arc-2"></div><img class="portrait-photo" src="monsterlogo/aviral.jpg"
+                                alt="Aviral Shukla"><canvas class="orbit-canvas" data-id="aviral" width="260"
+                                height="260"
+                                style="position:absolute;inset:-30px;pointer-events:none;z-index:10;"></canvas>
+                        </div>
+                        <div class="portrait-info">
+                            <div class="portrait-name">Aviral Shukla</div>
+                            <div class="portrait-role">Designer</div><a href="https://www.linkedin.com/in/oakawol/"
+                                target="_blank" rel="noopener" class="linkedin-link"><svg width="14" height="14"
+                                    viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg><span>LinkedIn</span></a>
+                        </div>
+                    </div><canvas id="connector-canvas" width="160" height="260" style="height:200px;"></canvas>
+                    <div class="portrait-block" id="block-ritik">
+                        <div class="portrait-ring-wrap">
+                            <div class="ring-glow"></div>
+                            <div class="ring-base"></div>
+                            <div class="ring-arc"></div>
+                            <div class="ring-arc-2"></div><img class="portrait-photo" src="monsterlogo/ritik.jpg"
+                                alt="Ritik Sharma"><canvas class="orbit-canvas" data-id="ritik" width="260" height="260"
+                                style="position:absolute;inset:-30px;pointer-events:none;z-index:10;"></canvas>
+                        </div>
+                        <div class="portrait-info">
+                            <div class="portrait-name">Ritik Sharma</div>
+                            <div class="portrait-role">Designer</div><a
+                                href="https://www.linkedin.com/in/ritik-sharma-8105853a6/" target="_blank"
+                                rel="noopener" class="linkedin-link"><svg width="14" height="14" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path
+                                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                                </svg><span>LinkedIn</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="eng-footer">Monster Energy · All Rights Reserved © 2026</p>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="lenis-init.js"></script>
+    <script>let rgb = [57, 255, 20]; window.addEventListener('themeChanged', e => { if (e.detail?.rgb) rgb = e.detail.rgb.split(',').map(s => parseInt(s.trim())); });
+        /* main background canvas */
+        const bgCanvas = document.getElementById('bg-canvas'); let SMOKE_LAYERS = []; function initSmoke() { const h = bgCanvas.height; SMOKE_LAYERS = Array.from({ length: 4 }, (_, i) => ({ phase: Math.random() * Math.PI * 2, speed: 0.003 + Math.random() * 0.004, y: (i + 0.5) * (h / 4), amp: 80 + Math.random() * 60, freq: 0.0004 + Math.random() * 0.0004 })); }
+        function resizeBg() { bgCanvas.width = innerWidth; bgCanvas.height = innerHeight; initSmoke(); } resizeBg(); window.addEventListener('resize', resizeBg); const bgCtx = bgCanvas.getContext('2d');
+        const canvasObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { const canvas = entry.target; canvas.__isVisible = entry.isIntersecting; if (canvas.__isVisible && !canvas.__isRunning) { canvas.__isRunning = true; if (canvas.id === 'bg-canvas') requestAnimationFrame(renderBg); else if (canvas.id === 'connector-canvas') requestAnimationFrame(renderConnector); else if (canvas.classList.contains('orbit-canvas') && typeof canvas.__renderFn === 'function') requestAnimationFrame(canvas.__renderFn); } }); }, { threshold: 0.01 }); canvasObserver.observe(bgCanvas);
+        const DUST = Array.from({ length: window.innerWidth <= 768 ? 25 : 80 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.4 + 0.2, speed: Math.random() * 0.00015 + 0.00005, angle: Math.random() * Math.PI * 2, drift: (Math.random() - 0.5) * 0.012, op: Math.random() * 0.5 + 0.08, spark: Math.random() < 0.18 }));
+        let fogPhase = 0; function renderBg() { const W = bgCanvas.width, H = bgCanvas.height; bgCtx.clearRect(0, 0, W, H); const [r, g, b] = rgb; fogPhase += 0.006; const fogA = 0.055 + Math.sin(fogPhase) * 0.022; const fg = bgCtx.createRadialGradient(W * .5, H * .5, 0, W * .5, H * .5, Math.min(W, H) * .68); fg.addColorStop(0, `rgba(${r},${g},${b},${fogA.toFixed(3)})`); fg.addColorStop(0.5, `rgba(${r},${g},${b},${(fogA * .35).toFixed(3)})`); fg.addColorStop(1, `rgba(${r},${g},${b},0)`); bgCtx.fillStyle = fg; bgCtx.fillRect(0, 0, W, H); bgCtx.save(); bgCtx.globalCompositeOperation = 'screen'; bgCtx.filter = 'blur(75px)'; for (const s of SMOKE_LAYERS) { s.phase += s.speed; bgCtx.beginPath(); bgCtx.moveTo(0, s.y); for (let x = 0; x <= W; x += 30) { const y = s.y + (Math.sin(x * s.freq + s.phase) + Math.cos(x * s.freq * 0.6 - s.phase * 0.5)) * s.amp; bgCtx.lineTo(x, y); } bgCtx.strokeStyle = `rgba(${r},${g},${b},0.085)`; bgCtx.lineWidth = s.amp * 2.2; bgCtx.stroke(); } bgCtx.restore(); for (const p of DUST) { if (p.spark) { p.y -= p.speed * 1.8; p.x += Math.sin(p.angle * 2) * 0.0002; if (p.y < -0.01) { p.y = 1.01; p.x = Math.random(); } } else { p.angle += p.drift; p.x += Math.cos(p.angle) * p.speed; p.y += Math.sin(p.angle) * p.speed; if (p.x < 0) p.x = 1; if (p.x > 1) p.x = 0; if (p.y < 0) p.y = 1; if (p.y > 1) p.y = 0; } bgCtx.globalAlpha = p.op; bgCtx.fillStyle = `rgb(${r},${g},${b})`; bgCtx.shadowColor = `rgb(${r},${g},${b})`; bgCtx.shadowBlur = p.spark ? 9 : 4; bgCtx.beginPath(); if (p.spark) bgCtx.fillRect(p.x * W, p.y * H, 1.5, p.r * 5); else { bgCtx.arc(p.x * W, p.y * H, p.r, 0, Math.PI * 2); bgCtx.fill(); } } bgCtx.shadowBlur = 0; bgCtx.globalAlpha = 1; if (bgCanvas.__isVisible) requestAnimationFrame(renderBg); else bgCanvas.__isRunning = false; }
+        bgCanvas.__isRunning = true; bgCanvas.__isVisible = true; requestAnimationFrame(renderBg);
+        document.querySelectorAll('.orbit-canvas').forEach(oc => {
+            const ctx = oc.getContext('2d'), W = oc.width, H = oc.height, cx = W / 2, cy = H / 2, R = W / 2 - 2; const orbitals = Array.from({ length: 9 }, (_, i) => ({ angle: (i / 9) * Math.PI * 2, speed: 0.008 + Math.random() * 0.006, r: Math.random() * 2 + 1.2, op: Math.random() * 0.6 + 0.4, trail: [] })); const block = oc.closest('.portrait-block'); let hovered = false; block.addEventListener('mouseenter', () => hovered = true); block.addEventListener('mouseleave', () => hovered = false);
+            /* portrait blocks ghumao */
+            function renderOrbit() { ctx.clearRect(0, 0, W, H); const [r, g, b] = rgb, speedMult = hovered ? 2.8 : 1; for (const p of orbitals) { p.angle += p.speed * speedMult; const px = cx + Math.cos(p.angle) * R, py = cy + Math.sin(p.angle) * R; p.trail.push({ x: px, y: py }); if (p.trail.length > 14) p.trail.shift(); for (let i = 0; i < p.trail.length - 1; i++) { const t = i / p.trail.length; ctx.globalAlpha = t * p.op * 0.5; ctx.strokeStyle = `rgb(${r},${g},${b})`; ctx.lineWidth = p.r * t; ctx.shadowColor = `rgb(${r},${g},${b})`; ctx.shadowBlur = 4; ctx.beginPath(); ctx.moveTo(p.trail[i].x, p.trail[i].y); ctx.lineTo(p.trail[i + 1].x, p.trail[i + 1].y); ctx.stroke(); } ctx.globalAlpha = p.op; ctx.fillStyle = `rgb(${r},${g},${b})`; ctx.shadowBlur = hovered ? 14 : 7; ctx.beginPath(); ctx.arc(px, py, p.r * (hovered ? 1.5 : 1), 0, Math.PI * 2); ctx.fill(); } ctx.shadowBlur = 0; ctx.globalAlpha = 1; if (oc.__isVisible) requestAnimationFrame(renderOrbit); else oc.__isRunning = false; }
+            oc.__isRunning = true; oc.__isVisible = true; oc.__renderFn = renderOrbit; canvasObserver.observe(oc); requestAnimationFrame(renderOrbit);
+        });
+        /* connector line in middle */
+        const connCanvas = document.getElementById('connector-canvas'), connCtx = connCanvas.getContext('2d'), CW = connCanvas.width, CH = connCanvas.height; let connPhase = 0; function renderConnector() { connCtx.clearRect(0, 0, CW, CH); const [r, g, b] = rgb; connPhase += 0.04; const pulse = (Math.sin(connPhase) * 0.5 + 0.5), midY = CH / 2; const isMobile = window.innerWidth <= 768; const linePadding = isMobile ? 15 : 5; const lgBase = connCtx.createLinearGradient(0, midY, CW, midY); lgBase.addColorStop(0, `rgba(${r},${g},${b},0.08)`); lgBase.addColorStop(0.5, `rgba(${r},${g},${b},0.25)`); lgBase.addColorStop(1, `rgba(${r},${g},${b},0.08)`); connCtx.strokeStyle = lgBase; connCtx.lineWidth = 1.5; connCtx.shadowColor = `rgba(${r},${g},${b},0.3)`; connCtx.shadowBlur = 6; connCtx.beginPath(); connCtx.moveTo(linePadding, midY); connCtx.lineTo(CW - linePadding, midY); connCtx.stroke(); const px = linePadding + pulse * (CW - linePadding * 2), grad = connCtx.createRadialGradient(px, midY, 0, px, midY, 18); grad.addColorStop(0, `rgba(255,255,255,0.95)`); grad.addColorStop(0.3, `rgba(${r},${g},${b},0.8)`); grad.addColorStop(1, `rgba(${r},${g},${b},0)`); connCtx.fillStyle = grad; connCtx.shadowBlur = 18; connCtx.shadowColor = `rgb(${r},${g},${b})`; connCtx.beginPath(); connCtx.arc(px, midY, 18, 0, Math.PI * 2); connCtx.fill(); connCtx.shadowBlur = 0; if (connCanvas.__isVisible) requestAnimationFrame(renderConnector); else connCanvas.__isRunning = false; }
+        connCanvas.__isRunning = true; connCanvas.__isVisible = true; canvasObserver.observe(connCanvas); requestAnimationFrame(renderConnector);
+        document.querySelectorAll('.portrait-block').forEach(block => { block.addEventListener('mouseenter', () => { const rect = block.querySelector('.portrait-ring-wrap').getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2, [r, g, b] = rgb; for (let i = 0; i < 16; i++) { const p = document.createElement('span'), angle = (i / 16) * Math.PI * 2, spd = Math.random() * 70 + 40; Object.assign(p.style, { position: 'fixed', left: cx + 'px', top: cy + 'px', width: '2px', height: (Math.random() * 8 + 4) + 'px', background: `rgb(${r},${g},${b})`, boxShadow: `0 0 8px rgb(${r},${g},${b})`, borderRadius: '2px', pointerEvents: 'none', zIndex: '9999', transform: 'translate(-50%,-50%)' }); document.body.appendChild(p); const vx = Math.cos(angle) * spd, vy = Math.sin(angle) * spd, start = performance.now(), dur = Math.random() * 400 + 300; (function animate(now) { const t = (now - start) / dur; if (t >= 1) { p.remove(); return; } p.style.transform = `translate(calc(-50% + ${vx * t}px), calc(-50% + ${vy * t + 25 * t * t}px))`; p.style.opacity = String(1 - t); requestAnimationFrame(animate); })(performance.now()); } }); });
+        gsap.from('.eng-heading', { y: 40, opacity: 0, duration: 1.2, ease: 'power3.out', delay: 0.15 }); gsap.from('#block-aviral', { x: -80, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.45 }); gsap.from('#block-ritik', { x: 80, opacity: 0, duration: 1.1, ease: 'power3.out', delay: 0.55 }); gsap.from('#connector-canvas', { opacity: 0, duration: 0.8, ease: 'power2.out', delay: 0.9 });</script>
+</body>
+
+</html>
